@@ -70,7 +70,12 @@ struct Card: Equatable {
         Card(backSide: "", mark: "🎓"),
         Card(backSide: "", mark: "☀️"),
         Card(backSide: "", mark: "☀️"),
-        
+        Card(backSide: "", mark: "🐢"),
+        Card(backSide: "", mark: "🐢"),
+        Card(backSide: "", mark: "🏖️"),
+        Card(backSide: "", mark: "🏖️"),
+        Card(backSide: "", mark: "💰"),
+        Card(backSide: "", mark: "💰"),
 
     ]
     

@@ -8,31 +8,41 @@
 import SwiftUI
 
 struct ContentView: View {
-    @State private var cards: [Card] = Card.mockedCards.shuffled()
+    @State private var cards: [Card] = []
     @State private var selectedCardIndices: [Int] = []
-        
+    @State private var numberOfPairs: Int = 3
+    @State private var gameId: UUID = UUID()
+    
     let columns = [
         GridItem(.adaptive(minimum: 100))
     ]
+    
     var body: some View {
         VStack {
-            HStack (spacing:70){
-                Button("Choose Size") {
-                        // Action
+            HStack(spacing: 70) {
+                Menu {
+                    Button("3 Pairs") { numberOfPairs = 3 }
+                    Button("6 Pairs") { numberOfPairs = 6 }
+                    Button("10 Pairs") { numberOfPairs = 10 }
+                } label: {
+                    Text("Choose a size")
+                        .frame(width: 150, height: 50)
+                        .background(Color.orange)
+                        .foregroundColor(.white)
+                        .cornerRadius(20)
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 20)
+                                .stroke(Color.black, lineWidth: 2)
+                        )
                 }
-                .frame(width: 150) // Set a specific width
-                .padding(.vertical, 15)
-                .background(Color.orange)
-                .foregroundColor(.white)
-                .cornerRadius(20)
-                .overlay(
-                    RoundedRectangle(cornerRadius: 20)
-                        .stroke(Color.black, lineWidth: 2))
-                    
-                Button("Rest Game"){
-                    resetGame()
+                .onChange(of: numberOfPairs) { _ in
+                    updateGame()
                 }
-                .frame(width: 100)
+                
+                Button("Reset Game") {
+                    updateGame()
+                }
+                .frame(width: 100, height: 20)
                 .padding()
                 .background(Color.green)
                 .foregroundColor(.white)
@@ -43,24 +53,23 @@ struct ContentView: View {
                                 lineWidth: 2)
                 )
             }
-            .padding(.top,10)
-                
+            .padding(.top, 10)
+            
             ScrollView {
                 LazyVGrid(columns: columns, spacing: 20) {
-                    ForEach(0..<cards.count, id: \.self) { index in
+                    ForEach(cards.indices, id: \.self) { index in
                         CardView(card: cards[index]) {
                             selectCard(at: index)
                         }
                     }
                 }
                 .padding(.horizontal)
-                .padding(.top)
+                .padding(.vertical, 20)
             }
             .frame(maxHeight: 560)
-            .padding(.top,5)
-                
-
-                
+            .padding(.top, 5)
+            .id(gameId)
+            
             Spacer()
             
             HStack (spacing:30){
@@ -71,7 +80,11 @@ struct ContentView: View {
             .bold()
             .padding()
         }
+        .onAppear {
+            updateGame()
+        }
     }
+    
     private func selectCard(at index: Int) {
         guard !cards[index].isMatched && !cards[index].isSelected else { return }
         
@@ -85,6 +98,7 @@ struct ContentView: View {
             }
         }
     }
+    
     private func checkForMatch() {
         let firstIndex = selectedCardIndices[0]
         let secondIndex = selectedCardIndices[1]
@@ -103,8 +117,12 @@ struct ContentView: View {
         
     }
     
-    func resetGame(){
-        cards = Card.mockedCards.shuffled()
+    private func updateGame() {
+        let numberOfCards = numberOfPairs * 2
+        cards = Array(Card.mockedCards.prefix(numberOfCards))
+        cards.shuffle()
+        selectedCardIndices = []
+        gameId = UUID()
     }
 }
 
