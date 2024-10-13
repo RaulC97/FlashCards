@@ -8,32 +8,32 @@
 import SwiftUI
 
 struct ContentView: View {
-    let data = (1...100).map { "Item \($0)"}
-    
+    @State private var cards: [Card] = Card.mockedCards
+        
     let columns = [
-        GridItem(.adaptive(minimum: 80))
+        GridItem(.adaptive(minimum: 100))
     ]
     var body: some View {
         VStack {
-            HStack (spacing:30){
-                Button("Reset Game") {
+            HStack (spacing:70){
+                Button("Choose Size") {
                         // Action
                 }
                 .frame(width: 150) // Set a specific width
                 .padding(.vertical, 15)
-                .background(Color.green)
+                .background(Color.orange)
                 .foregroundColor(.white)
                 .cornerRadius(20)
                 .overlay(
                     RoundedRectangle(cornerRadius: 20)
                         .stroke(Color.black, lineWidth: 2))
                     
-                Button("Choose Size"){
+                Button("Rest Game"){
                     
                 }
-                .frame(width: 150)
+                .frame(width: 100)
                 .padding()
-                .background(Color.orange)
+                .background(Color.green)
                 .foregroundColor(.white)
                 .cornerRadius(20)
                 .overlay(
@@ -46,11 +46,12 @@ struct ContentView: View {
                 
             ScrollView {
                 LazyVGrid(columns: columns, spacing: 20) {
-                    ForEach(data, id: \.self) { item in
-                            Text(item)
+                    ForEach(0..<cards.count, id: \.self) { index in
+                        CardView(card: cards[index])
                     }
                 }
                 .padding(.horizontal)
+                .padding(.top)
             }
             .frame(maxHeight: 500)
             .padding(.top,20)
@@ -58,6 +59,7 @@ struct ContentView: View {
 
                 
             Spacer()
+            
             HStack (spacing:30){
                 Text("Raul Chavez")
                 Text("Z23688680")
