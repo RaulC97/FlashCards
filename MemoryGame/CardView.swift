@@ -18,7 +18,7 @@ struct CardView: View {
         ZStack {
             ZStack {
                 RoundedRectangle(cornerRadius: /*@START_MENU_TOKEN@*/25.0/*@END_MENU_TOKEN@*/)
-                    .fill(card.isSelected ? Color.red.gradient : Color.blue.gradient)
+                    .fill(card.isSelected ? Color.green.gradient : Color.blue.gradient)
                     .stroke(Color.black, lineWidth: 5)
                     
             }

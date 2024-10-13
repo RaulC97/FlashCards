@@ -12,14 +12,16 @@ struct ContentView: View {
     @State private var selectedCardIndices: [Int] = []
     @State private var numberOfPairs: Int = 3
     @State private var gameId: UUID = UUID()
+    @State private var wins: Int = 0
+    @State private var streak: Int = 0
     
     let columns = [
         GridItem(.adaptive(minimum: 100))
     ]
     
     var body: some View {
-        VStack {
-            HStack(spacing: 70) {
+        VStack() {
+            HStack(spacing:70) {
                 Menu {
                     Button("3 Pairs") { numberOfPairs = 3 }
                     Button("6 Pairs") { numberOfPairs = 6 }
@@ -28,8 +30,9 @@ struct ContentView: View {
                     Text("Choose a size")
                         .frame(width: 150, height: 50)
                         .background(Color.orange)
-                        .foregroundColor(.white)
+                        .foregroundColor(.black)
                         .cornerRadius(20)
+                        .font(.title3)
                         .overlay(
                             RoundedRectangle(cornerRadius: 20)
                                 .stroke(Color.black, lineWidth: 2)
@@ -42,11 +45,12 @@ struct ContentView: View {
                 Button("Reset Game") {
                     updateGame()
                 }
-                .frame(width: 100, height: 20)
+                .frame(width: 120, height: 20)
                 .padding()
                 .background(Color.green)
-                .foregroundColor(.white)
+                .foregroundColor(.black)
                 .cornerRadius(20)
+                .font(.title3)
                 .overlay(
                     RoundedRectangle(cornerRadius: 20)
                         .stroke(Color.black,
@@ -54,6 +58,7 @@ struct ContentView: View {
                 )
             }
             .padding(.top, 10)
+            .padding(.bottom,10)
             
             ScrollView {
                 LazyVGrid(columns: columns, spacing: 20) {
@@ -69,6 +74,21 @@ struct ContentView: View {
             .frame(maxHeight: 560)
             .padding(.top, 5)
             .id(gameId)
+            .background(Color.white.opacity(0.6))
+            
+            HStack(spacing: 80) {
+                HStack {
+                    Text("Wins")
+                    Text("\(wins)")
+
+                }
+                HStack {
+                    Text("Streak")
+                    Text("\(streak)")
+                }
+            }
+            .padding()
+            .font(.title)
             
             Spacer()
             
@@ -83,7 +103,9 @@ struct ContentView: View {
         .onAppear {
             updateGame()
         }
+        .background(Color.yellow.opacity(0.8))
     }
+    
     
     private func selectCard(at index: Int) {
         guard !cards[index].isMatched && !cards[index].isSelected else { return }
@@ -107,7 +129,11 @@ struct ContentView: View {
             DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
                 cards[firstIndex].isMatched = true
                 cards[secondIndex].isMatched = true
+                streak += 1
+                checkForWin()
             }
+        } else {
+            streak = 0
         }
         DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
             self.cards[firstIndex].isSelected = false
@@ -117,12 +143,21 @@ struct ContentView: View {
         
     }
     
+    private func checkForWin() {
+        if cards.allSatisfy({ $0.isMatched }) {
+            wins += 1
+        }
+    }
+    
     private func updateGame() {
         let numberOfCards = numberOfPairs * 2
         cards = Array(Card.mockedCards.prefix(numberOfCards))
         cards.shuffle()
         selectedCardIndices = []
         gameId = UUID()
+        streak = 0
+        
+    
     }
 }
 
