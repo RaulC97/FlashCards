@@ -9,6 +9,7 @@ import SwiftUI
 
 struct CardView: View {
     let card: Card
+    let action: () -> Void
     
     @State private var isBackSideShowing = true
     
@@ -17,7 +18,7 @@ struct CardView: View {
         ZStack {
             ZStack {
                 RoundedRectangle(cornerRadius: /*@START_MENU_TOKEN@*/25.0/*@END_MENU_TOKEN@*/)
-                    .fill(isBackSideShowing ? Color.blue.gradient : Color.red.gradient)
+                    .fill(card.isSelected ? Color.red.gradient : Color.blue.gradient)
                     .stroke(Color.black, lineWidth: 5)
                     
             }
@@ -25,7 +26,7 @@ struct CardView: View {
             VStack {
                 
                 // Card type: backside vs symbol side
-                Text(isBackSideShowing ? card.backSide: card.mark)
+                Text(card.isSelected ? card.mark: card.backSide)
                     .bold()
                     
                 
@@ -39,19 +40,20 @@ struct CardView: View {
         }
         .frame(width:110, height: 200)
         .rotation3DEffect(
-            .degrees(isBackSideShowing ? 180: 0),
+            .degrees(card.isSelected ? 180: 0),
             axis: /*@START_MENU_TOKEN@*/(x: 0.0, y: 1.0, z: 0.0)/*@END_MENU_TOKEN@*/
         )
-        .animation(.easeInOut(duration: 0.4), value: isBackSideShowing)
-        .onTapGesture {
-            isBackSideShowing.toggle()
-        }
+        .animation(.easeInOut(duration: 0.4), value: card.isSelected)
+        .opacity(card.isMatched ? 0 : 1)
+        .onTapGesture(perform: action)
     }
 }
 
 struct Card: Equatable {
     let backSide: String
     let mark: String
+    var isSelected: Bool = false
+    var isMatched: Bool = false
     
     static let mockedCards = [
         Card(backSide: "", mark: "🦉"),
@@ -60,10 +62,20 @@ struct Card: Equatable {
         Card(backSide: "", mark: "🐊"),
         Card(backSide: "", mark: "🌪️"),
         Card(backSide: "", mark: "🌪️"),
+        Card(backSide: "", mark: "🌴"),
+        Card(backSide: "", mark: "🌴"),
+        Card(backSide: "", mark: "🐬"),
+        Card(backSide: "", mark: "🐬"),
+        Card(backSide: "", mark: "🎓"),
+        Card(backSide: "", mark: "🎓"),
+        Card(backSide: "", mark: "☀️"),
+        Card(backSide: "", mark: "☀️"),
+        
+
     ]
     
 }
 
 #Preview {
-    CardView(card: Card(backSide:"",mark: "🍕"))
+    CardView(card: Card(backSide:"",mark: "🍕"), action: {})
 }
