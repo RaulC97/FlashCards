@@ -50,9 +50,9 @@ Here's a walkthrough of implemented user stories:
 Before starting the app, you can see the app icon says Memory game, made up of cards with a casino background(hard to see background).
 
 From top to bottom, when you app opens you two buttons, six cards, wins and streak, followed by my name and z number.
-The two buttons are self explanatory doing what they say. The cards are in a three coloum grid. The wins show how how many
-completed matches you have, an streak how many matches you made in a row. My name is present here, along with my z number.
-I tried matching the example that was given to us on CodePath, changing some of the colors to make it appear nicer.
+The two buttons are self explanatory doing what they say. The cards are in a three coloum grid, expanding vertically. 
+The wins show how how many completed matches you have, an streak how many matches you made in a row. My name is present here, 
+along with my z number. I tried matching the example that was given to us on CodePath, changing some of the colors to make it appear nicer.
 
 When you click on 'Choose a size' a menu with three sizes appear, 3 pair, 6 pair, and 10 pair. Clicking on either will increase
 the number of cards that appear, with 6 and 10 pair you have to scroll down to view all the cards.
@@ -71,11 +71,14 @@ When all cards dissapear, your wins counter increments.
 I created the cards following the unit 4 lab, and used the resources to create scroll view lazy Vgrid. I made 10 pair of cards
 relating to FAU and Florida. An issue I ran into was when creating the 'choose a size'. If i choose 3 pairs, sometimes it would
 cards that couldn't pair becuase I shuffled the cards before placing them, making the game immposible to finish. I solved it by 
-forcing the game choose the top 6,12, and 20 cards when choosing a size, then the game would shuffle the cards.
+forcing the game choose the top 6 (🦉,🐊,🌪️) ,12 (🌴,🐬,🎓), and 20 (☀️,🐢,🏖️,💰) cards when choosing a size, then the game would shuffle the cards.
 
 Another issue I ran into was just the logic of how game played, and making sure the animations were working properly when cards
 were selected. I mostly used trial and error to fix these issues. After I got the logic to work right, i created the wins, and 
 streak counters
+
+I wanted to add a casino background to the grid, but whenever I tried placing a background image, my cards would appear in wrong places so 
+I gave up on that end and used a yellow background instead.
 
 ## License
 
